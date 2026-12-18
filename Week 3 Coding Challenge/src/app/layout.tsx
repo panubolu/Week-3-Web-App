@@ -13,10 +13,16 @@ const atkinson = Atkinson_Hyperlegible({
   variable: "--font-atkinson",
 });
 
+// Google Search Console's "HTML tag" code. It is public (it ends up in every
+// page), but lives in Vercel rather than the repo so it can change without a
+// code change. With no value set, no tag is added (ADR-0020).
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   title: "FirstStep",
   description:
     "A guided conversation that helps new Tech Fleet members find a confident first step.",
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
