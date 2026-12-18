@@ -42,6 +42,37 @@ Done by Preeti on the live app, https://firststep-app-nine.vercel.app.
 | NVDA screen reader, reading order | **Pass.** On the results page NVDA read the navigation links, then the cards, in order, with nothing skipped. |
 | NVDA screen reader, each new message read once | **Not done.** The question steps below were skipped by choice. The conversation is a polite live region (`role="log"`, `aria-live="polite"`) and axe finds no issues, but nobody has listened to a reply with a screen reader yet. Do this with a usability tester who uses one, or in version 2. |
 
+## Week 9 checks (December 18, 2026)
+
+### WAVE
+Run by Preeti on the live app, https://firststep-app-nine.vercel.app, after the fix below.
+
+| Page | Tool | Errors | Contrast errors | Alerts | AIM score |
+|---|---|---|---|---|---|
+| Home, error message showing | wave.webaim.org | 0 | 0 | 0 | 10 out of 10 |
+| Home, first question showing | WAVE browser extension | 0 | 0 | 0 | 10 out of 10 |
+| Browse | wave.webaim.org | 0 | 0 | 0 | 10 out of 10 |
+| Email a person, summary not available | wave.webaim.org | 0 | 0 | 0 | 10 out of 10 |
+| Email a person, summary showing | WAVE browser extension | 0 | 0 | 0 | 10 out of 10 |
+| Privacy | wave.webaim.org | 0 | 0 | 0 | 10 out of 10 |
+| Save my progress (`/sign-in`) | wave.webaim.org | 0 | 0 | 0 | 10 out of 10 |
+
+Home and Email a person were run twice because the WAVE website couldn't load the questions or the summary. Both load normally on the live app, so the browser extension was used to test them.
+
+WAVE found nothing to fix. The Week 9 fix came from the WCAG 2.2 audit.
+
+### WCAG 2.2 audit
+All 87 items on the WebAIM WCAG 2 checklist were checked. One Level AA item failed and was fixed; every A and AA item that applies now passes. Five AAA items, which go beyond our AA target, are not met: 1.4.6, 1.4.8, 2.4.8, 2.5.5 and 3.1.3.
+
+| Problem | WCAG | Fix |
+|---|---|---|
+| The border of the Home text box and the 3 Browse filters was too pale, about 1.7:1 on white | 1.4.11 Non-text Contrast (AA) | A darker border, 4.8:1, set once in `src/theme.ts` (PR #44). |
+
+Correction: the November 10 table above lists input borders as 4.8:1. The fields were really using Material UI's paler default until PR #44.
+
+### Checks on every push
+CI now runs axe on 9 screens, and checks the 320px width, field borders and keyboard focus ([ADR-0022](adr/0022-seo-and-accessibility-checks-in-ci.md)). WAVE and axe find only some problems, so the screen reader steps below still matter.
+
 ## Still to do, by a person
 
 ### 1. NVDA screen reader pass, question steps (about 15 minutes)
