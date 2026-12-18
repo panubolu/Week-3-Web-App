@@ -142,3 +142,30 @@ jobs:
       # (for example, new logic added without tests). Thresholds: ADR-0018.
       - name: Coverage stays above the line
         run: npm run test:coverage
+
+  site-checks:
+    name: "7. SEO, AEO and accessibility (WCAG A and AA)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: "Week 3 Coding Challenge/package-lock.json"
+      - run: npm ci
+      - name: Production build
+        run: npx next build
+      # Uses the Chrome already on GitHub's machine. Every /api call gets a
+      # made-up answer, so nothing reaches Supabase or Claude (ADR-0022).
+      - name: Start the app and check every page in a real browser
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/browse > /dev/null && break
+            sleep 1
+          done
+          npm run test:site

@@ -11,9 +11,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --conditions=react-server --test \"src/**/*.test.ts\"",
     "test:coverage": "node --conditions=react-server --test --experimental-test-coverage --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=85 \"src/**/*.test.ts\"",
-    "check-skills":"node scripts/check-skills.ts",
+    "check-skills": "node scripts/check-skills.ts",
     "rule-tests": "node --conditions=react-server --env-file=.env.local scripts/rule-tests.ts",
-    "isolation-test": "node --env-file=.env.local scripts/isolation-test.ts"
+    "isolation-test": "node --env-file=.env.local scripts/isolation-test.ts",
+    "test:site": "node --test site-checks/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.7.0",
@@ -31,11 +32,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "playwright-core": "1.65.2",
     "typescript": "^5"
   }
 }
