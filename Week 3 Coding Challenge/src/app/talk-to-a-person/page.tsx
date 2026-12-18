@@ -1,13 +1,18 @@
-import type { Metadata } from "next";
 import Container from "@mui/material/Container";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import ExternalLink from "@/components/ExternalLink";
 import HandoffPanel from "@/components/HandoffPanel";
 import { content } from "@/data/content";
+import { pageMetadata } from "../page-metadata";
 
 // The address stays /talk-to-a-person so old links keep working (ADR-0017).
-export const metadata: Metadata = { title: "Email a person | FirstStep" };
+export const metadata = pageMetadata({
+  title: "Email a person | FirstStep",
+  description:
+    "Stuck, or not sure what fits you? Email a real Tech Fleet member, with a short summary of your FirstStep answers ready to send.",
+  path: "/talk-to-a-person",
+});
 
 // Built from the approved content file, so the contact shows even when the
 // database or Claude is down (T-22). The summary loads after (T-23).

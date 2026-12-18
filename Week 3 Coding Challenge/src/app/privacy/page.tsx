@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import DeleteMyData from "@/components/DeleteMyData";
+import { pageMetadata } from "../page-metadata";
 
-export const metadata: Metadata = { title: "Privacy | FirstStep" };
+export const metadata = pageMetadata({
+  title: "Privacy | FirstStep",
+  description:
+    "What FirstStep stores, how long it keeps it, who can see it, and how to delete your data at any time.",
+  path: "/privacy",
+});
 
 const STORED = [
   "Your answers to the three questions: goal, experience and hours a week.",
