@@ -67,6 +67,15 @@ const theme = createTheme({
         },
       },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        // Material UI's default field border is 23% black (about 1.7:1 on
+        // white), too faint to see where to type. tokens.border is 4.8:1,
+        // above the 3:1 WCAG 1.4.11 asks for. Hover, focus, error and
+        // disabled keep Material UI's own colors.
+        notchedOutline: { borderColor: tokens.border },
+      },
+    },
   },
 });
 
