@@ -5,6 +5,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { SiteFooter, SiteHeader } from "@/components/SiteFrame";
 import theme from "@/theme";
+import { SITE_URL } from "./site";
 
 const atkinson = Atkinson_Hyperlegible({
   weight: ["400", "700"],
@@ -18,7 +19,9 @@ const atkinson = Atkinson_Hyperlegible({
 // code change. With no value set, no tag is added (ADR-0020).
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
+// Shared by every page. Public pages add their own through pageMetadata.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "FirstStep",
   description:
     "A guided conversation that helps new Tech Fleet members find a confident first step.",

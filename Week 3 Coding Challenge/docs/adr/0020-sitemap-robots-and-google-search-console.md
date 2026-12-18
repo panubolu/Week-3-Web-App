@@ -1,7 +1,7 @@
 # ADR-0020: Add a sitemap, a robots.txt and Google Search Console
 
 ## Date and status
-December 17, 2026. Proposed by Claude for Preeti Anubolu to accept. Week 9 (SEO and AEO).
+December 17, 2026. Accepted: Preeti Anubolu merged it in PR #43 on December 17, 2026, and set up Search Console on December 18, 2026. Week 9 (SEO and AEO).
 
 ## Context
 The Week 9 SEO and AEO audit (December 17, 2026) found that FirstStep has no `/sitemap.xml` and no `/robots.txt` (both return 404), and that the site is not in Google Search Console. Without Search Console there is no data on which searches show FirstStep or how often people click, so keyword performance cannot be measured. Search Console also needs a sitemap to find the pages.

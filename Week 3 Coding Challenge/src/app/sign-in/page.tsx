@@ -8,7 +8,12 @@ import Typography from "@mui/material/Typography";
 import AppLink from "@/components/AppLink";
 import { primaryGoogleMode, type GoogleMode } from "@/domain/sign-in";
 
-export const metadata: Metadata = { title: "Save my progress | FirstStep" };
+// A form, not content, so search engines are asked to leave it out (ADR-0021).
+export const metadata: Metadata = {
+  title: "Save my progress | FirstStep",
+  description: "Save your FirstStep progress with Google and continue on any device.",
+  robots: { index: false, follow: true },
+};
 
 const messages: Record<string, { severity: "info" | "error"; text: string }> = {
   canceled: {

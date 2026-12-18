@@ -281,8 +281,10 @@ export default function Conversation() {
   }
 
   if (status === "loading") {
+    // About as tall as the first question, so the footer doesn't jump down
+    // when it loads (layout shift, CLS).
     return (
-      <Box sx={{ minHeight: 360 }}>
+      <Box sx={{ minHeight: 770 }}>
         <Typography role="status">Getting things ready...</Typography>
       </Box>
     );
