@@ -26,8 +26,7 @@ export function startAnalytics(id: string) {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  gtag("js", new Date());
-  gtag("config", id, {
+  const settings = {
     // We send each page visit ourselves, without the query (see countPage).
     send_page_view: false,
     page_location: pageAddress(location.origin, location.pathname),
@@ -37,7 +36,13 @@ export function startAnalytics(id: string) {
     cookie_domain: "none",
     cookie_expires: SIX_MONTHS,
     cookie_flags: "SameSite=Lax;Secure",
-  });
+  };
+  // Google's script can ignore what "config" says. It then counts every page
+  // twice, with the query, and keeps its cookies for over a year. "set" is
+  // obeyed, and must come first (ADR-0023).
+  gtag("set", settings);
+  gtag("js", new Date());
+  gtag("config", id, settings);
 
   const script = document.createElement("script");
   script.async = true;
@@ -57,5 +62,7 @@ export function stopAnalytics(id: string) {
   (window as unknown as GoogleWindow)[`ga-disable-${id}`] = true;
   for (const name of analyticsCookies(document.cookie)) {
     document.cookie = `${name}=; path=/; max-age=0`;
+    // A cookie saved with a domain is deleted only when the domain is named.
+    document.cookie = `${name}=; path=/; domain=${location.hostname}; max-age=0`;
   }
 }
