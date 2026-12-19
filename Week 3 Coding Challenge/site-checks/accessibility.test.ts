@@ -24,6 +24,7 @@ const SCREENS: Screen[] = [
   { name: "Home, results", path: "/", api: "results", ready: "Here are 2 options that fit you:" },
   { name: "Home, when the server is down", path: "/", api: "down", ready: "Try again" },
   { name: "Browse", path: "/browse", ready: "Showing all" },
+  { name: "Common questions", path: "/questions", ready: "What is Tech Fleet?" },
   { name: "Email a person", path: "/talk-to-a-person", ready: "Goal: Learning" },
   { name: "Privacy", path: "/privacy", ready: "What FirstStep stores" },
   {

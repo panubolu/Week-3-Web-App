@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { llmsText } from "./llms-text.ts";
 import { pageMetadata } from "./page-metadata.ts";
-import { SITE_URL } from "./site.ts";
-import { browseSchema, homeSchema, toScriptJson } from "./structured-data.ts";
+import { PUBLIC_PAGES, SITE_URL } from "./site.ts";
+import { browseSchema, homeSchema, questionsSchema, toScriptJson } from "./structured-data.ts";
 
 const page = { title: "Browse | FirstStep", description: "A list.", path: "/browse" };
 
@@ -38,6 +39,27 @@ test("the Browse schema lists every opportunity in order", () => {
       [2, "Second", "https://example.org/2"],
     ],
   );
+});
+
+test("the questions schema pairs each question with its answer", () => {
+  const { mainEntity } = questionsSchema("Answers.", [{ question: "Is it free?", answer: "Yes." }]);
+  assert.deepEqual(mainEntity, [
+    { "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes." } },
+  ]);
+});
+
+test("llms.txt lists every public page, and gives each answer its source", () => {
+  const questions = [
+    { question: "Is it free?", answer: "Yes.", link: { url: "https://example.org/cost" } },
+    { question: "Is it fun?", answer: "Also yes.", link: null },
+  ];
+  const text = llmsText({ questions, opportunities: [{ title: "First", expected: "Do this.", url: "https://example.org/1" }] });
+  assert.match(text, /^# FirstStep\n\n> FirstStep is/);
+  for (const path of PUBLIC_PAGES) assert.ok(text.includes(`(${SITE_URL}${path})`), path);
+  assert.ok(text.includes("### Is it free?\n\nYes.\n\nSource: https://example.org/cost"));
+  assert.ok(text.includes("### Is it fun?\n\nAlso yes.\n\n## Tech Fleet opportunities"));
+  assert.ok(text.includes("- [First](https://example.org/1): Do this."));
+  assert.ok(!llmsText({ questions, opportunities: [] }).includes("opportunities\n\n-"));
 });
 
 test("schema text can't break out of its script tag", () => {

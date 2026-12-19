@@ -23,6 +23,11 @@ The teacher asked us to take FirstStep's content from Tech Fleet's public platfo
 | Acceptance chances | No promise. Points to the published requirements and a person | "Application Requirements" |
 | About Tech Fleet | A community-driven nonprofit for professional development in agile teamwork, UX, product and development | techfleet.org footer and about page |
 
+All of these except "Acceptance chances" are also on the public questions page (ADR-0025). They were checked again on December 19, 2026, against the pages above, Tech Fleet's FAQ (guide.techfleet.org/start-here/get-started/tech-fleet-faq) and its overview page. Nothing contradicted them. Two notes:
+
+- No page says in so many words that observing and onboarding calls are free. The FAQ says masterclasses are the only thing Tech Fleet charges for.
+- The overview page also lists optional paid memberships: Community at $10 a month and Professional at $16 a month. The free Starter membership includes project training.
+
 Any other question gets: "I don't have approved information on that, so I don't want to guess." The member is offered Talk to a person, and the question is saved in `unanswered_questions` (emails and phone numbers removed, deleted after 30 days) for the coordinator to review in the Supabase dashboard.
 
 ## The contact for "Talk to a person"

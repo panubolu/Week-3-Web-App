@@ -11,7 +11,10 @@ export function openBrowser(): Promise<Browser> {
 
 export const content = JSON.parse(
   readFileSync(new URL("../content/opportunities.json", import.meta.url), "utf8"),
-) as { opportunities: { id: string; title: string; expected: string; url: string }[] };
+) as {
+  opportunities: { id: string; title: string; expected: string; url: string }[];
+  faq: { answer: string; page?: { question: string } }[];
+};
 
 const firstQuestion = {
   state: { currentStep: "goal", goal: null, experience: null, availability: null, completed: false },

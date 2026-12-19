@@ -64,6 +64,24 @@ export function browseSchema(description: string, opportunities: ListedOpportuni
   };
 }
 
+/** Questions: the same questions and answers as the page. */
+export function questionsSchema(description: string, questions: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    name: "Common questions about Tech Fleet",
+    url: `${SITE_URL}/questions`,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL },
+    mainEntity: questions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
 /**
  * Text that is safe to place inside a <script> tag. Without this, a "</script>"
  * in the content could end the tag early and run as HTML (XSS).

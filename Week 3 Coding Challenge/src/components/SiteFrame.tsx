@@ -42,7 +42,13 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <Box component="footer" sx={{ px: 2, py: 3, textAlign: "center" }}>
+    <Box
+      component="footer"
+      sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 3, px: 2, py: 3 }}
+    >
+      <AppLink href="/questions" color="primary.dark">
+        Common questions
+      </AppLink>
       <AppLink href="/privacy" color="primary.dark">
         Privacy
       </AppLink>

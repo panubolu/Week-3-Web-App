@@ -3,6 +3,7 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import type { Card } from "@/actions/view";
 import ExternalLink from "@/components/ExternalLink";
+import { monthChecked } from "@/domain/last-checked";
 import { tokens } from "@/theme";
 
 type Props = {
@@ -16,9 +17,7 @@ function checkedNote(card: Card, sample: boolean) {
   if (sample || !card.lastVerified) {
     return "Sample content for testing. Not verified by Tech Fleet.";
   }
-  const date = new Date(`${card.lastVerified}T00:00:00`);
-  const month = date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-  return `From approved Tech Fleet content, last checked ${month}.`;
+  return `From approved Tech Fleet content, last checked ${monthChecked(card.lastVerified)}.`;
 }
 
 export default function OpportunityCard({ card, sample, onOpen, headingLevel = "h2" }: Props) {
