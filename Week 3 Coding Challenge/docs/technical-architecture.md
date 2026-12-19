@@ -531,6 +531,7 @@ The summaries below hold the reasoning for ADRs 0001 to 0014, as first drafted. 
 | 0021 | Add page descriptions, link previews and Schema.org data | Accepted December 18, 2026 |
 | 0022 | Check SEO, AEO and accessibility on every push | Accepted December 18, 2026 |
 | 0023 | Use Google Analytics only for visitors who allow it | Accepted December 18, 2026 |
+| 0024 | Use Vercel's firewall to allow AI bots and stop bad ones | Accepted December 19, 2026 |
 
 ## ADR-0001: Use Next.js with Material UI
 
