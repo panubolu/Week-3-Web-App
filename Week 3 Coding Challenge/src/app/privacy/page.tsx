@@ -1,7 +1,9 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
+import AnalyticsSetting from "@/components/analytics/AnalyticsSetting";
 import DeleteMyData from "@/components/DeleteMyData";
+import { measurementId } from "@/domain/analytics";
 import { pageMetadata } from "../page-metadata";
 
 export const metadata = pageMetadata({
@@ -17,6 +19,8 @@ const STORED = [
   "Your answer to \"Was this helpful?\".",
   "Questions you type that FirstStep can't answer yet, with email addresses and phone numbers removed, so the team can add approved answers.",
 ];
+
+const usesAnalytics = measurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) !== null;
 
 export default function PrivacyPage() {
   return (
@@ -80,6 +84,33 @@ export default function PrivacyPage() {
         Other members cannot see your information. The FirstStep team can read
         stored data to run and improve the service. We do not sell it.
       </Typography>
+
+      {usesAnalytics && (
+        <>
+          <Typography variant="h2" id="analytics" sx={{ mt: 4, mb: 1 }}>
+            Google Analytics, only if you allow it
+          </Typography>
+          <Typography sx={{ mb: 2 }}>
+            If you choose Allow, Google Analytics counts your visits so we can
+            see which pages help people. It gets the pages you open and how long
+            you stay, the site you came from, your type of device and browser,
+            and your approximate location, such as your city, which Google works
+            out from your internet address.
+          </Typography>
+          <Typography sx={{ mb: 2 }}>
+            We never send it your answers, anything you type, or your name or
+            email address, and its advertising features are off. It uses cookies
+            that last up to 6 months after your last visit. Google keeps visit
+            details for 2 months, and summary counts for longer.
+          </Typography>
+          <Typography sx={{ mb: 2 }}>
+            Until you choose Allow, nothing is sent to Google Analytics. If your
+            browser sends a Global Privacy Control signal, we treat that as no.
+            Turning it off stops the counting and removes its cookies.
+          </Typography>
+          <AnalyticsSetting />
+        </>
+      )}
 
       <Typography variant="h2" id="delete" sx={{ mt: 4, mb: 1 }}>
         Delete your data

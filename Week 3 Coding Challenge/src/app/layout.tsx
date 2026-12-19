@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
+import Analytics from "@/components/analytics/Analytics";
 import { SiteFooter, SiteHeader } from "@/components/SiteFrame";
 import theme from "@/theme";
 import { SITE_URL } from "./site";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
             {children}
             <SiteFooter />
+            <Analytics />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

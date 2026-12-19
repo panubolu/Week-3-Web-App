@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { ANALYTICS_SOURCES, measurementId } from "./src/domain/analytics";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -8,19 +9,25 @@ const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
   : "";
 
+// Google Analytics is allowed only when its ID is set, and the browser only
+// contacts it after the visitor chooses Allow (ADR-0023).
+const analytics = (kind: keyof typeof ANALYTICS_SOURCES) =>
+  measurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID)
+    ? ` ${ANALYTICS_SOURCES[kind].join(" ")}`
+    : "";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js streams page data in small inline scripts, so 'unsafe-inline'
   // is needed while pages stay static. React escapes all text we show, and
   // we never insert raw HTML. Development also needs eval for fast refresh.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${analytics("script")}`,
   // Material UI (Emotion) adds its styles in <style> tags.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${analytics("img")}`,
   "font-src 'self'",
-  // The browser only talks to FirstStep's own server. Supabase and Claude
-  // are reached from the server, never from the browser.
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  // Supabase and Claude are reached from the server, never from the browser.
+  `connect-src 'self'${isDev ? " ws:" : ""}${analytics("connect")}`,
   `form-action 'self' ${supabaseOrigin} https://accounts.google.com`.trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",
