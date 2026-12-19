@@ -1,7 +1,7 @@
 # ADR-0022: Check SEO, AEO and accessibility on every push
 
 ## Date and status
-December 18, 2026. Proposed by Claude for Preeti Anubolu to accept. Week 9 (SEO and AEO).
+December 18, 2026. Accepted by Preeti Anubolu on December 18, 2026. Week 9 (SEO and AEO).
 
 ## Context
 Week 9 fixed page descriptions, link previews, schema, the sitemap and field contrast (ADR-0020, ADR-0021, PR #44). Nothing stopped a later change from undoing them: the CI pipeline (ADR-0018) checked code, tests and headings, but never opened the app in a browser. The homework asks for CI checks for both accessibility and SEO/AEO.
