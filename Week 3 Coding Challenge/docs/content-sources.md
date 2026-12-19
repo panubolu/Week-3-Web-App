@@ -16,12 +16,17 @@ The teacher asked us to take FirstStep's content from Tech Fleet's public platfo
 
 | Topic | What the answer says | Source |
 |---|---|---|
-| Cost | Community, onboarding calls, observing and project training are free. Masterclasses about $50–100, Service Leadership free | techfleet.org/overview, the guide FAQ, "Being On Volunteer Teams" |
+| Cost | Community, onboarding calls, observing and project training are free. Optional paid memberships $10 or $16 a month. Masterclasses about $50–100, Service Leadership free | techfleet.org/overview, the guide FAQ, "Being On Volunteer Teams" |
 | Experience needed | No degree, resume or portfolio. Project training expects some background | "Application Requirements" |
 | Time commitment | Volunteers 1–10 hours a week. Project training 8 weeks at 15–20 hours a week | "Being On Volunteer Teams", "Time Commitments as a Project Trainee" |
 | How to apply | Tech Fleet's own suggested first steps | "First Steps in the Tech Fleet Community" |
 | Acceptance chances | No promise. Points to the published requirements and a person | "Application Requirements" |
 | About Tech Fleet | A community-driven nonprofit for professional development in agile teamwork, UX, product and development | techfleet.org footer and about page |
+
+All of these except "Acceptance chances" are also on the public questions page (ADR-0025). They were checked again on December 19, 2026, against the pages above, Tech Fleet's FAQ (guide.techfleet.org/start-here/get-started/tech-fleet-faq) and its overview page. Nothing contradicted them. Two notes:
+
+- No page says in so many words that observing and onboarding calls are free. The FAQ says masterclasses are the only thing Tech Fleet charges for.
+- The overview page also lists optional paid memberships: Community at $10 a month and Professional at $16 a month. The free Starter membership includes project training. Preeti approved adding this to the cost answer on December 19, 2026.
 
 Any other question gets: "I don't have approved information on that, so I don't want to guess." The member is offered Talk to a person, and the question is saved in `unanswered_questions` (emails and phone numbers removed, deleted after 30 days) for the coordinator to review in the Supabase dashboard.
 

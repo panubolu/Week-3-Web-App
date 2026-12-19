@@ -43,6 +43,10 @@ export const contentSchema = z
     faq: z.array(
       z.strictObject({
         topic: z.enum(FAQ_TOPICS),
+        // Set when the answer is also shown on the public questions page.
+        page: z
+          .strictObject({ question: z.string().max(80).endsWith("?"), lastVerified: z.iso.date() })
+          .optional(),
         answer: z.string().min(1).max(400),
         link: z.strictObject({ label: z.string().min(1).max(80), url: z.url({ protocol: /^https$/ }) }).nullable(),
       }),

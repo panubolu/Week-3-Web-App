@@ -25,6 +25,18 @@ export const TOPIC_GUIDES: Record<FaqTopic, string> = {
   about_tech_fleet: "What Tech Fleet is or does.",
 };
 
+type Link = { label: string; url: string };
+type FaqEntry = {
+  answer: string;
+  link: Link | null;
+  page?: { question: string; lastVerified: string };
+};
+
+/** The approved answers that are also shown on the public questions page (ADR-0025). */
+export function publicQuestions(faq: FaqEntry[]) {
+  return faq.flatMap(({ page, answer, link }) => (page ? [{ ...page, answer, link }] : []));
+}
+
 /** The honest reply when the approved content has no answer (T-20). */
 export const NO_INFO_REPLY = "I don't have approved information on that, so I don't want to guess.";
 

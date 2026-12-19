@@ -107,6 +107,30 @@ test("the Browse schema lists the same opportunities as the page", async () => {
   for (const title of listed) assert.ok(mainText.includes(title), `"${title}" is in the schema but not on the page`);
 });
 
+test("the questions page answers every public question, and its schema says the same", async () => {
+  const { schemas, mainText } = await read("/questions");
+  assert.equal(schemas[0]["@type"], "FAQPage");
+  const inSchema: { name: string; acceptedAnswer: { text: string } }[] = schemas[0].mainEntity;
+  const approved = content.faq.filter((entry) => entry.page);
+  assert.ok(approved.length >= 5, `only ${approved.length} public questions`);
+  for (const { page, answer } of approved) {
+    assert.equal(inSchema.find(({ name }) => name === page!.question)?.acceptedAnswer.text, answer);
+  }
+  for (const { name, acceptedAnswer } of inSchema) {
+    assert.ok(mainText.includes(name), `"${name}" is in the schema but not on the page`);
+    assert.ok(mainText.includes(acceptedAnswer.text), `the answer to "${name}" is not on the page`);
+  }
+});
+
+test("llms.txt is plain text, and has the approved answers", async () => {
+  const response = await fetch(`${APP_URL}/llms.txt`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain/);
+  const text = await response.text();
+  for (const entry of content.faq) assert.equal(text.includes(entry.answer), Boolean(entry.page));
+  for (const { url } of content.opportunities) assert.ok(text.includes(url), `${url} is missing`);
+});
+
 test("the sitemap lists exactly the public pages", async () => {
   const response = await fetch(`${APP_URL}/sitemap.xml`);
   assert.equal(response.status, 200);
