@@ -1,7 +1,7 @@
 # ADR-0023: Use Google Analytics only for visitors who allow it
 
 ## Date and status
-December 18, 2026. Preeti Anubolu approved the plan on December 18, 2026. Accepted when the pull request is merged. Week 9 (SEO and AEO).
+December 18, 2026. Preeti Anubolu approved the plan on December 18, 2026. Accepted: pull request 48 was merged on December 18, 2026. Week 9 (SEO and AEO).
 
 ## Context
 The Week 9 homework asks for Google Search Console (ADR-0020) and Google Analytics. Analytics shows which pages people use and how they arrive. It also sets cookies and sends visitor data to Google, and until now FirstStep had no tracking tools at all. The Privacy page promises plain, honest answers about data, and some members are new to tech and may not expect tracking.
@@ -32,6 +32,16 @@ The Week 9 homework asks for Google Search Console (ADR-0020) and Google Analyti
 ### Settings needed in Google Analytics
 - **Enhanced measurement: off.** It can record the links people click, and the "Email" link on the Email a person page holds the member's answers. It would also count pages twice.
 - **Google signals: off**, and **data retention: 2 months**, because the Privacy page says so.
+
+### Found on the live site
+The first live test, on December 18, 2026, showed that Google's script ignored the settings we gave it with `config`. For visitors who chose Allow:
+- each full page load was counted twice, and the extra visit included the address's query;
+- the cookies lasted 400 days, not 6 months;
+- turning Analytics off stopped the counting but left the cookies behind.
+
+Clicks on the Email link and on outside links sent nothing.
+
+The same settings sent first with `set` are obeyed. Turning Analytics off now also deletes cookies saved with a domain. The stand-in for Google's script in the site checks now behaves like the real one did, so these checks fail if the problem comes back.
 
 ### Accessibility
 The banner is the last thing on the page, so it never pushes content down. It stays at the bottom of the screen, and the page scrolls so it never hides what has keyboard focus. On very short or zoomed-in screens it doesn't stick. After a choice, a screen reader hears what was saved.
