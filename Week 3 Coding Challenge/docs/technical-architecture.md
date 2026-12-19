@@ -504,7 +504,7 @@ Week 4 Coding Challenge/       Your SUBMISSION.md
 
 **Lesson:** An ADR records one hard-to-change decision and why it was made. Each one becomes its own file in `docs/adr`, in your class template format. Never erase an old ADR. If a decision changes, write a new one that replaces it.
 
-The summaries below hold the reasoning for ADRs 0001 to 0014, as first drafted. The files in `docs/adr` are the current versions, and ADRs 0015 and 0016 were added during the build. **Accepted** means the course requires it or Preeti approved it.
+The summaries below hold the reasoning for ADRs 0001 to 0014, as first drafted. The files in `docs/adr` are the current versions, and the later ADRs were added during the build. **Accepted** means the course requires it or Preeti approved it.
 
 | ADR | Decision | Status |
 |---|---|---|
@@ -525,6 +525,12 @@ The summaries below hold the reasoning for ADRs 0001 to 0014, as first drafted. 
 | 0015 | A named member is the Talk to a person contact | Accepted November 9, 2026 |
 | 0016 | FirstStep writes the recommendation reasons, not Claude | Accepted November 10, 2026 |
 | 0017 | Rename "Talk to a person" to "Email a person", and show it inside the conversation (version 2) | Accepted November 12, 2026 |
+| 0018 | Run a CI pipeline on GitHub Actions | Accepted November 15, 2026 |
+| 0019 | Add the OWASP secure coding skill | Accepted November 16, 2026 |
+| 0020 | Add a sitemap, a robots.txt and Google Search Console | Accepted December 17, 2026 |
+| 0021 | Add page descriptions, link previews and Schema.org data | Accepted December 18, 2026 |
+| 0022 | Check SEO, AEO and accessibility on every push | Accepted December 18, 2026 |
+| 0023 | Use Google Analytics only for visitors who allow it | Accepted December 18, 2026 |
 
 ## ADR-0001: Use Next.js with Material UI
 

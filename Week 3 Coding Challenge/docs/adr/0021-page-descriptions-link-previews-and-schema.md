@@ -1,7 +1,7 @@
 # ADR-0021: Add page descriptions, link previews and Schema.org data
 
 ## Date and status
-December 18, 2026. Proposed by Claude for Preeti Anubolu to accept. Week 9 (SEO and AEO).
+December 18, 2026. Accepted by Preeti Anubolu on December 18, 2026. Week 9 (SEO and AEO).
 
 ## Context
 The Week 9 audit found that search engines and AI tools had little to read on FirstStep:
